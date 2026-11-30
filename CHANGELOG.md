@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.17.0] - 2026-11-30
+
+### 🐛 Bug Fixes
+
+- Use 12 day events from now on
+
+### 📚 Documentation
+
+- Enable ex_doc markdown formatter
+- Added docs for public API
+
+### ⚙️ Miscellaneous Tasks
+
+- Limit justfile verbosity on mix.deps
+- Configure new release process
+
 ## [0.16.4] - 2026-05-29
 
 ### ⚙️ Miscellaneous Tasks

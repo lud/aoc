@@ -80,8 +80,9 @@ defmodule AoC.Input do
     do_stream(path, opts)
   end
 
+  @doc deprecated: "Use stream!/2 instead"
   @doc """
-  Same as `stream!/2`. Deprecated, prefer `stream!/2` in new code.
+  Same as `stream!/2`.
   """
   def stream_file_lines(path, opts \\ []) do
     do_stream(path, opts)

@@ -77,16 +77,23 @@ defmodule AoC.Input do
 
   """
   def stream!(path, opts \\ []) do
-    stream_file_lines(path, opts)
+    do_stream(path, opts)
   end
 
-  defp stream_file_lines(%TestInput{content: content}, opts) do
+  @doc """
+  Same as `stream!/2`. Deprecated, prefer `stream!/2` in new code.
+  """
+  def stream_file_lines(path, opts \\ []) do
+    do_stream(path, opts)
+  end
+
+  defp do_stream(%TestInput{content: content}, opts) do
     content
     |> String.split("\n")
     |> apply_stream_opts(opts)
   end
 
-  defp stream_file_lines(path, opts) when is_binary(path) do
+  defp do_stream(path, opts) when is_binary(path) do
     path
     |> File.stream!()
     |> apply_stream_opts(opts)

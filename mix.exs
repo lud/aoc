@@ -8,7 +8,7 @@ defmodule AoC.MixProject do
     [
       app: :aoc,
       version: @version,
-      elixir: "~> 1.14",
+      elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
       cli: cli(),

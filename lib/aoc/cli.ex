@@ -61,8 +61,8 @@ defmodule AoC.CLI do
   defp valid_year?(year), do: year in 2015..current_year()
   defp valid_day?(day), do: day in 1..25
 
-  defp valid_day?(2025, day), do: day in 1..12
-  defp valid_day?(_uear, day), do: day in 1..25
+  defp valid_day?(year, day) when year >= 2025, do: day in 1..12
+  defp valid_day?(_year, day), do: day in 1..25
 
   defp valid_part?(part), do: part in [1, 2]
 

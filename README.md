@@ -46,7 +46,7 @@ with `mix new my_app`.
 
 <!-- rdmx :app_dep vsn:$app_vsn -->
 ```elixir
-def deps do
+defp deps do
   [
     {:aoc, "~> 0.16"},
   ]

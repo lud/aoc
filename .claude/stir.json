@@ -1,0 +1,14 @@
+{
+  "protected": ["test/**"],
+  "implementerChecks": [
+    {"name": "tests and coverage", "run": "excuse check --run-coverage"},
+    {"name": "format", "run": "mix format --check-formatted"},
+    {"name": "credo", "run": "mix credo --strict"}
+  ],
+  "testWriterChecks": [
+    {"name": "format", "run": "mix format --check-formatted"},
+    {"name": "tests compile", "run": "mix test --exclude test"}
+  ],
+  "minReviewRounds": 1,
+  "maxReviewRounds": 3
+}

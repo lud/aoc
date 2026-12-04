@@ -19,7 +19,8 @@ defmodule AoC.MixProject do
       versioning: versioning(),
       modkit: modkit(),
       package: package(),
-      dialyzer: dialyzer()
+      dialyzer: dialyzer(),
+      test_coverage: [tool: ExCoveralls]
     ]
   end
 
@@ -56,7 +57,8 @@ defmodule AoC.MixProject do
 
       # DX
       {:libdev, ">= 0.0.0", only: [:dev, :test], runtime: false},
-      {:readmix, ">= 0.0.0", only: [:dev, :test], runtime: false}
+      {:readmix, ">= 0.0.0", only: [:dev, :test], runtime: false},
+      {:excoveralls, "~> 0.18", only: :test}
     ]
   end
 
@@ -72,7 +74,7 @@ defmodule AoC.MixProject do
 
   def cli do
     [
-      preferred_envs: ["aoc.test": :test, dialyzer: :test]
+      preferred_envs: ["aoc.test": :test, dialyzer: :test, "coveralls.lcov": :test]
     ]
   end
 

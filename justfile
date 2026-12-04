@@ -4,6 +4,9 @@ _mix_deps:
 test:
   mix test
 
+coverage:
+  excuse check --run-coverage
+
 credo:
   mix credo
 

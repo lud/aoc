@@ -1,0 +1,26 @@
++++
+version = 1
+format = "lcov"
+report = "cover/lcov.info"
+coverage_command = "mix coveralls.lcov"
++++
+
+lib/aoc.ex:43-92 a3c35b9f4b8d uncovered before excuse installation
+lib/aoc/api.ex:5-59 d9ce266cdc4d uncovered before excuse installation
+lib/aoc/cli.ex:5-173 a6413f460217 uncovered before excuse installation
+lib/aoc/code_gen.ex:11-15 dc513002dc5d uncovered before excuse installation
+lib/aoc/compute_cache.ex:4-35 66723f64dedf uncovered before excuse installation
+lib/aoc/config.ex:5-13 0a24493a06b7 uncovered before excuse installation
+lib/aoc/input.ex:57 c71c7f386a88 uncovered before excuse installation
+lib/aoc/input.ex:88 e47c3973cc79 uncovered before excuse installation
+lib/aoc/input.ex:100 24735a87ee96 uncovered before excuse installation
+lib/aoc/input.ex:122 af548c85955c uncovered before excuse installation
+lib/aoc/input.ex:186-268 1677cc54555f uncovered before excuse installation
+lib/aoc/mod.ex:6-28 913c5f3b8142 uncovered before excuse installation
+lib/mix/tasks/aoc.create.ex:32-101 218d97d42b0c uncovered before excuse installation
+lib/mix/tasks/aoc.fetch.ex:19-26 d85cf0af4bf0 uncovered before excuse installation
+lib/mix/tasks/aoc.open.ex:23-38 90aa30af9020 uncovered before excuse installation
+lib/mix/tasks/aoc.run.ex:25-156 d8153aa2ebe2 uncovered before excuse installation
+lib/mix/tasks/aoc.set.ex:67-79 f94fca0c7c64 uncovered before excuse installation
+lib/mix/tasks/aoc.test.ex:45-77 a16251591b69 uncovered before excuse installation
+lib/mix/tasks/aoc.url.ex:26-31 a793f296b75a uncovered before excuse installation

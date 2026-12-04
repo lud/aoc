@@ -1,4 +1,5 @@
 Code.require_file("support/fake_http.exs", __DIR__)
+Code.require_file("support/cli_task.exs", __DIR__)
 
 Application.put_env(:aoc, :req_options, adapter: AoC.Test.FakeHTTP)
 

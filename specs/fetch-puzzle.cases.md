@@ -85,7 +85,7 @@ Spec: `~/specs/aoc-fetch-puzzle.md`
   - an existing `priv/puzzles/.gitignore` is not overwritten
   - downloading an input still creates `priv/input/.gitignore` with `*` and `!.gitignore` when missing
 
-## Batch: fetch-input-task
+## Batch: fetch-input-task (done)
 
 - `mix aoc.fetch_input`
   - takes `--year`/`-y` and `--day`/`-d`, defaulting to the values set with `mix aoc.set`

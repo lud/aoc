@@ -1,5 +1,6 @@
 defmodule Mix.Tasks.Aoc.Fetch do
   alias AoC.CLI
+  alias Mix.Tasks.Aoc.FetchInput
   use Mix.Task
 
   @shortdoc "Fetch the Advent of Code puzzle input"
@@ -16,14 +17,6 @@ defmodule Mix.Tasks.Aoc.Fetch do
   """
 
   def run(argv) do
-    CLI.init_env()
-
-    %{options: options} = CLI.parse_or_halt!(argv, @command)
-    %{year: year, day: day} = CLI.validate_options!(options)
-
-    case AoC.Input.ensure_local(year, day) do
-      {:ok, path} -> IO.puts("Input #{year}--#{day}: #{path}")
-      err -> IO.puts("Error: #{inspect(err)}")
-    end
+    FetchInput.run_command(argv, @command)
   end
 end

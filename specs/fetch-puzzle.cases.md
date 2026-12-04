@@ -100,7 +100,7 @@ Spec: `~/specs/aoc-fetch-puzzle.md`
   - behaves as `mix aoc.fetch_input` in each of the cases above: same file written, same output apart from the command name in the usage, same errors and exit status
   - prints no deprecation warning when run
 
-## Batch: fetch-puzzle-task
+## Batch: fetch-puzzle-task (done)
 
 - `mix aoc.fetch_puzzle`
   - takes `--year`/`-y` and `--day`/`-d`, defaulting to the values set with `mix aoc.set`

@@ -6,7 +6,7 @@ coverage_command = "mix coveralls.lcov"
 +++
 
 lib/aoc.ex:43-92 a3c35b9f4b8d uncovered before excuse installation
-lib/aoc/api.ex:5-59 d9ce266cdc4d uncovered before excuse installation
+lib/aoc/api.ex:124-132 be9522c5735b Default cookie path under the home directory; the test suite always overrides it with the cookie_path config, and a test would touch the real home
 lib/aoc/cli.ex:5-173 a6413f460217 uncovered before excuse installation
 lib/aoc/code_gen.ex:11-15 dc513002dc5d uncovered before excuse installation
 lib/aoc/compute_cache.ex:4-35 66723f64dedf uncovered before excuse installation

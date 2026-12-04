@@ -54,6 +54,7 @@ defmodule AoC.MixProject do
       {:benchee, "~> 1.2"},
       {:modkit, "~> 0.10.0"},
       {:jason, "> 1.0.0"},
+      {:floki, "~> 0.37"},
 
       # DX
       {:libdev, ">= 0.0.0", only: [:dev, :test], runtime: false},

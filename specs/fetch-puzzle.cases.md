@@ -28,7 +28,7 @@ Spec: `~/specs/aoc-fetch-puzzle.md`
   - an exception raised by the HTTP layer (through the test seam) is returned as an `{:error, reason}` whose message is explicit, not an `inspect`, and is not raised
   - `:invalid_cookie` and `:puzzle_description_not_found` each have an explicit message, not an `inspect` of the term
 
-## Batch: markdown-conversion
+## Batch: markdown-conversion (done)
 
 - converting the puzzle page to Markdown (from fixture HTML, no network)
   - a page with Part One only gives the content of its single `article.day-desc`
@@ -42,6 +42,7 @@ Spec: `~/specs/aoc-fetch-puzzle.md`
   - `ul` items become `- ` lines
   - items of one list are on consecutive lines, with no blank line between them
   - `ol` items become `- ` lines
+  - a list nested in an item gives its items as `  - ` lines (indented by two spaces) right under that item
   - inline `code` and `em` inside a list item are converted (`` - `x` ``, `- *y*`)
   - inline `code` becomes `` `text` ``
   - inline `em` becomes `*text*`

@@ -12,12 +12,17 @@ defmodule Mix.Tasks.Aoc.Create do
   @moduledoc """
   This task will execute the following operations:
 
-  * Download the input from Advent of Code website into the `priv/inputs`
+  * Download the input from Advent of Code website into the `priv/input`
     directory.
+  * Download the puzzle description as Markdown into the `priv/puzzles`
+    directory. A puzzle description without Part Two is downloaded again on the
+    next run, so that Part Two appears once unlocked.
   * Create the solution module.
   * Create a test module.
 
-  Existing files will not be overwritten. It is safe to call the command again
+  Download failures are reported as warnings and do not stop the task.
+
+  Existing input, solution and test files will not be overwritten. It is safe to call the command again
   if you need to regenerate a deleted file.
 
   The generated files will contain some comment blocks to help you get

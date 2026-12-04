@@ -155,7 +155,7 @@ Spec: `~/specs/aoc-fetch-puzzle.md`
   - with a missing cookie file, the input local and a description file with Part Two, it prints no cookie warning
   - in each error case above, the solution module and the test module are still created, formatted and compiled, the command exits with status 0, and no stacktrace, no crashed `Task` and no `inspect` of an error term is shown
 
-## Batch: docs-and-readme
+## Batch: docs-and-readme (done)
 
 - task documentation
   - `mix aoc.fetch_puzzle` has a `@shortdoc` and a `@moduledoc` including its usage (options `--year`, `--day`)
@@ -168,5 +168,6 @@ Spec: `~/specs/aoc-fetch-puzzle.md`
   - `README.md` has an `rdmx aoc:task_doc` block and a table-of-contents entry for `aoc.fetch_puzzle` and for `aoc.fetch_input`
   - `README.md` has no `aoc.fetch` task section and no `aoc.fetch` table-of-contents entry, and one line says `aoc.fetch` is still available as a deprecated alias of `aoc.fetch_input`
   - the Quickstart says `mix aoc.create` also downloads the puzzle description, and points to `priv/puzzles/2023/day-01.md` next to `priv/input/2023/day-01.inp`
+  - the Quickstart and TL;DR do not mention `mix aoc.fetch`
   - `README.md` says `priv/input`, never `priv/inputs`
   - `mix rdmx.update README.md` leaves `README.md` unchanged (it is up to date)

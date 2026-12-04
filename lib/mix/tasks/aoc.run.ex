@@ -16,7 +16,7 @@ defmodule Mix.Tasks.Aoc.Run do
            )
 
   @moduledoc """
-  Runs your solution with the corresponding year/day input from `priv/inputs`.
+  Runs your solution with the corresponding year/day input from `priv/input`.
 
   #{CLI.format_usage(@command, format: :moduledoc)}
   """

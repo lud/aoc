@@ -27,7 +27,8 @@ while you focus on problem solving!
   - [mix aoc.create](#mix-aoccreate)
   - [mix aoc.test](#mix-aoctest)
   - [mix aoc.run](#mix-aocrun)
-  - [mix aoc.fetch](#mix-aocfetch)
+  - [mix aoc.fetch_puzzle](#mix-aocfetch_puzzle)
+  - [mix aoc.fetch_input](#mix-aocfetch_input)
   - [mix aoc.url](#mix-aocurl)
   - [Custom default values for commands](#custom-default-values-for-commands)
 - [Upgrading to `0.12`](#upgrading-to-012)
@@ -103,7 +104,7 @@ end
 ### Install your cookie
 
 The cookie is used to authenticate with the AoC website. This library will only
-use it to fetch your inputs and save them locally.
+use it to fetch your inputs and puzzle descriptions and save them locally.
 
 First, retrieve your cookie from the AoC website (with you browser developer tools) and write its content to a file in your home directory.
 
@@ -148,8 +149,8 @@ values.
 > you are playing the race game, it may not be worth it, but you can still use
 > all the file generation part.
 
-Alright, now that you are set up, you can automatically download the input and
-generate the files to work on your solution.
+Alright, now that you are set up, you can automatically download the input and the
+puzzle description, and generate the files to work on your solution.
 
 #### Generate the files
 
@@ -205,8 +206,10 @@ There is also a generated test in your `test` directory. Inside, you can find th
   end
 ```
 
-Finally, give a look at your input downloaded in `priv/input/2023/day-01.inp`,
-this may give you a hint about what to do before writing the tests. Or you can
+`mix aoc.create` also downloads the puzzle description. You will find it in
+`priv/puzzles/2023/day-01.md`, next to your input in
+`priv/input/2023/day-01.inp`. Give a look at them, this may give you a hint
+about what to do before writing the tests. Or you can
 just try to solve the example before, your choice!
 
 #### Solve the example
@@ -411,12 +414,17 @@ The command to call with the URL will be defined in the following order:
 
 This task will execute the following operations:
 
-* Download the input from Advent of Code website into the `priv/inputs`
+* Download the input from Advent of Code website into the `priv/input`
   directory.
+* Download the puzzle description as Markdown into the `priv/puzzles`
+  directory. A puzzle description without Part Two is downloaded again on the
+  next run, so that Part Two appears once unlocked.
 * Create the solution module.
 * Create a test module.
 
-Existing files will not be overwritten. It is safe to call the command again
+Download failures are reported as warnings and do not stop the task.
+
+Existing input, solution and test files will not be overwritten. It is safe to call the command again
 if you need to regenerate a deleted file.
 
 The generated files will contain some comment blocks to help you get
@@ -492,7 +500,7 @@ end
 <!-- rdmx aoc:task_doc task:"aoc.run" -->
 ### mix aoc.run
 
-Runs your solution with the corresponding year/day input from `priv/inputs`.
+Runs your solution with the corresponding year/day input from `priv/input`.
 
 #### Usage
 
@@ -512,16 +520,22 @@ Runs your solution with the corresponding year/day input from `priv/inputs`.
 ---
 
 
-<!-- rdmx aoc:task_doc task:"aoc.fetch" -->
-### mix aoc.fetch
+<!-- rdmx aoc:task_doc task:"aoc.fetch_puzzle" -->
+### mix aoc.fetch_puzzle
 
-This task will fetch the puzzle into `priv/inputs`.
+Saves the puzzle description as Markdown into
+`priv/puzzles/<year>/day-<DD>.md` and prints its path.
 
-It will not overwrite an existing input file.
+The puzzle input is fetched first, with no request when it is already local.
+
+A local puzzle file containing Part Two is used as is. A file without Part
+Two is downloaded again on each run, so that Part Two appears once unlocked.
+When that refresh fails, the local file is kept and a warning is printed. A
+short notice is printed when Part Two is not available yet.
 
 #### Usage
 
-    mix aoc.fetch [options]
+    mix aoc.fetch_puzzle [options]
 
 
 #### Options
@@ -531,6 +545,32 @@ It will not overwrite an existing input file.
 * `--help` - Displays this help.
 
 <!-- rdmx /aoc:task_doc -->
+
+---
+
+
+<!-- rdmx aoc:task_doc task:"aoc.fetch_input" -->
+### mix aoc.fetch_input
+
+Downloads the puzzle input into `priv/input/<year>/day-<DD>.inp` and prints
+its path.
+
+An existing input file is not overwritten.
+
+#### Usage
+
+    mix aoc.fetch_input [options]
+
+
+#### Options
+
+* `-y`, `--year <integer>` - Year of the puzzle Defaults to today's year or custom default.
+* `-d`, `--day <integer>` - Day of the puzzle Defaults to today's day or custom default.
+* `--help` - Displays this help.
+
+<!-- rdmx /aoc:task_doc -->
+
+`mix aoc.fetch` is still available as a deprecated alias of `mix aoc.fetch_input`.
 
 ---
 

@@ -9,7 +9,8 @@ if Code.ensure_loaded?(Readmix.Generator) do
       "aoc.create" => Mix.Tasks.Aoc.Create,
       "aoc.test" => Mix.Tasks.Aoc.Test,
       "aoc.run" => Mix.Tasks.Aoc.Run,
-      "aoc.fetch" => Mix.Tasks.Aoc.Fetch,
+      "aoc.fetch_puzzle" => Mix.Tasks.Aoc.FetchPuzzle,
+      "aoc.fetch_input" => Mix.Tasks.Aoc.FetchInput,
       "aoc.url" => Mix.Tasks.Aoc.Url
     }
 

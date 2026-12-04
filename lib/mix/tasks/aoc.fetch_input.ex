@@ -2,9 +2,19 @@ defmodule Mix.Tasks.Aoc.FetchInput do
   alias AoC.CLI
   use Mix.Task
 
+  @shortdoc "Fetches the Advent of Code puzzle input"
   @requirements ["app.config"]
 
   @command CLI.year_day_command(__MODULE__)
+
+  @moduledoc """
+  Downloads the puzzle input into `priv/input/<year>/day-<DD>.inp` and prints
+  its path.
+
+  An existing input file is not overwritten.
+
+  #{CLI.format_usage(@command, format: :moduledoc)}
+  """
 
   def run(argv) do
     run_command(argv, @command)

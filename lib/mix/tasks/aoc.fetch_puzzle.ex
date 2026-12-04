@@ -3,9 +3,24 @@ defmodule Mix.Tasks.Aoc.FetchPuzzle do
   alias AoC.Puzzle.Report
   use Mix.Task
 
+  @shortdoc "Fetches the Advent of Code puzzle description"
   @requirements ["app.config"]
 
   @command CLI.year_day_command(__MODULE__)
+
+  @moduledoc """
+  Saves the puzzle description as Markdown into
+  `priv/puzzles/<year>/day-<DD>.md` and prints its path.
+
+  The puzzle input is fetched first, with no request when it is already local.
+
+  A local puzzle file containing Part Two is used as is. A file without Part
+  Two is downloaded again on each run, so that Part Two appears once unlocked.
+  When that refresh fails, the local file is kept and a warning is printed. A
+  short notice is printed when Part Two is not available yet.
+
+  #{CLI.format_usage(@command, format: :moduledoc)}
+  """
 
   def run(argv) do
     CLI.init_env()

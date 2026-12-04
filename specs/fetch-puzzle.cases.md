@@ -58,7 +58,7 @@ Spec: `~/specs/aoc-fetch-puzzle.md`
 - packaging
   - the HTML parser (e.g. Floki) is a dependency of `mix.exs` with no `only:` and no `optional: true`, so it ships to users' projects
 
-## Batch: puzzle-storage
+## Batch: puzzle-storage (done)
 
 - detecting Part Two
   - a description containing the `--- Part Two ---` heading has Part Two

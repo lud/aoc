@@ -226,7 +226,7 @@ defmodule AoC.Input do
   end
 
   defp download_input(year, day) do
-    with :ok <- ensure_gitignore(),
+    with :ok <- AoC.Gitignore.ensure(input_root_path()),
          {:ok, content} <- AoC.API.fetch_input(year, day) do
       write_input(year, day, content)
     end
@@ -257,18 +257,5 @@ defmodule AoC.Input do
     IO.puts("Writing input #{year}--#{day} to #{path}")
     File.write!(path, content)
     {:ok, path}
-  end
-
-  defp ensure_gitignore do
-    path = Path.join(input_root_path(), ".gitignore")
-
-    if File.regular?(path) do
-      :ok
-    else
-      File.write(path, """
-      *
-      !.gitignore
-      """)
-    end
   end
 end

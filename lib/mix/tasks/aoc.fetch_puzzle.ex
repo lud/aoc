@@ -1,5 +1,6 @@
 defmodule Mix.Tasks.Aoc.FetchPuzzle do
   alias AoC.CLI
+  alias AoC.Puzzle.Report
   use Mix.Task
 
   @requirements ["app.config"]
@@ -19,25 +20,6 @@ defmodule Mix.Tasks.Aoc.FetchPuzzle do
   end
 
   defp fetch_puzzle(year, day) do
-    case AoC.Puzzle.ensure_local(year, day) do
-      {:ok, path} ->
-        CLI.writeln(Path.relative_to_cwd(path))
-        notice_unless_part_two(path)
-
-      {:not_refreshed, path, reason} ->
-        CLI.writeln(Path.relative_to_cwd(path))
-        CLI.warn("The description could not be refreshed.")
-        CLI.warn(AoC.API.error_message(reason, :puzzle, year, day))
-        notice_unless_part_two(path)
-
-      {:error, reason} ->
-        CLI.halt_error(AoC.API.error_message(reason, :puzzle, year, day))
-    end
-  end
-
-  defp notice_unless_part_two(path) do
-    unless path |> File.read!() |> AoC.Puzzle.part_two?() do
-      CLI.writeln("The description does not contain Part Two yet.")
-    end
+    Report.run(year, day, &CLI.writeln(Path.relative_to_cwd(&1)), &CLI.halt_error/1)
   end
 end

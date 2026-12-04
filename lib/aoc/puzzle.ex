@@ -13,6 +13,10 @@ defmodule AoC.Puzzle do
     end
   end
 
+  def puzzle_path(year, day) do
+    Path.join([puzzles_root(), Integer.to_string(year), "day-#{CodeGen.pad_day(day)}.md"])
+  end
+
   def part_two?(markdown) do
     Regex.match?(~r/^## --- Part Two ---$/m, markdown)
   end
@@ -39,8 +43,4 @@ defmodule AoC.Puzzle do
   end
 
   defp puzzles_root, do: Path.join([File.cwd!(), "priv", "puzzles"])
-
-  defp puzzle_path(year, day) do
-    Path.join([puzzles_root(), Integer.to_string(year), "day-#{CodeGen.pad_day(day)}.md"])
-  end
 end

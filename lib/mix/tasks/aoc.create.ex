@@ -1,6 +1,7 @@
 defmodule Mix.Tasks.Aoc.Create do
   alias AoC.CLI
   alias AoC.CodeGen
+  alias AoC.Puzzle.Report
   use Mix.Task
 
   @shortdoc "Creates the files to solve an Advent of Code puzzle"
@@ -36,23 +37,21 @@ defmodule Mix.Tasks.Aoc.Create do
     %{year: year, day: day} = CLI.validate_options!(options)
     comments? = AoC.Config.generate_comments?()
 
-    download_input = Task.async(AoC.Input, :ensure_local, [year, day])
+    input_result = AoC.Input.ensure_local(year, day)
 
     ensure_solution_module(year, day, comments?)
     ensure_test(year, day, comments?)
     Mix.Task.run("format")
     Mix.Task.run("compile")
 
-    case Task.await(download_input) do
+    case input_result do
       {:ok, path} ->
         print_path("Input file", path)
+        Report.run(year, day, &print_path("Description file", &1), &CLI.warn/1)
 
       {:error, reason} ->
-        CLI.warn("""
-        Warning: Could not download input: #{CLI.errmsg(reason)}
-
-        Make sure your cookie is set in #{AoC.API.cookie_path()} .
-        """)
+        CLI.warn(AoC.API.error_message(reason, :input, year, day))
+        Report.local(year, day, &print_path("Description file", &1))
     end
   end
 

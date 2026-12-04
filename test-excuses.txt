@@ -15,7 +15,7 @@ lib/aoc/cli.ex:80-82 648e366b4f17 uncovered before excuse installation
 lib/aoc/cli.ex:95-97 4bcab6bedc7d uncovered before excuse installation
 lib/aoc/cli.ex:167-173 0a93af39f905 uncovered before excuse installation
 lib/aoc/compute_cache.ex:4-35 66723f64dedf uncovered before excuse installation
-lib/aoc/config.ex:5-13 0a24493a06b7 uncovered before excuse installation
+lib/aoc/config.ex:13 c2a9bbd11c0d uncovered before excuse installation
 lib/aoc/input.ex:57 c71c7f386a88 uncovered before excuse installation
 lib/aoc/input.ex:88 e47c3973cc79 uncovered before excuse installation
 lib/aoc/input.ex:100 24735a87ee96 uncovered before excuse installation
@@ -23,8 +23,8 @@ lib/aoc/input.ex:122 af548c85955c uncovered before excuse installation
 lib/aoc/input.ex:186 9e4c9cb762ab uncovered before excuse installation
 lib/aoc/input.ex:222 008e514279a4 uncovered before excuse installation
 lib/aoc/input.ex:241-242 e03c4c7b76cb uncovered before excuse installation
-lib/aoc/mod.ex:6-28 913c5f3b8142 uncovered before excuse installation
-lib/mix/tasks/aoc.create.ex:32-101 218d97d42b0c uncovered before excuse installation
+lib/aoc/mod.ex:11 6e75f8409bf9 uncovered before excuse installation
+lib/aoc/mod.ex:28 c2a9bbd11c0d uncovered before excuse installation
 lib/mix/tasks/aoc.open.ex:23-38 90aa30af9020 uncovered before excuse installation
 lib/mix/tasks/aoc.run.ex:25-156 d8153aa2ebe2 uncovered before excuse installation
 lib/mix/tasks/aoc.set.ex:73 cf8e59d121c1 uncovered before excuse installation

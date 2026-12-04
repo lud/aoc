@@ -126,7 +126,7 @@ Spec: `~/specs/aoc-fetch-puzzle.md`
     - for each of: connection error, HTTP error status, missing cookie, invalid cookie, description not found, unreadable cookie file, exception raised by the HTTP layer
   - in each error case above, no stacktrace, no uncaught exception and no `inspect` of the error term is shown
 
-## Batch: create-task
+## Batch: create-task (done)
 
 - `mix aoc.create`
   - with the input downloaded, then fetches the puzzle description as `mix aoc.fetch_puzzle` does, after the input, never at the same time

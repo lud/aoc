@@ -56,16 +56,24 @@ defmodule AoC.API do
 
   defp unknown_ca(_certs), do: :unknown_ca
 
-  def fetch_input(%__MODULE__{req: req}, year, day) do
-    case Req.get(req, url: "/#{year}/day/#{day}/input") do
+  def fetch_input(%__MODULE__{} = client, year, day) do
+    fetch(client, "input", year, day, "/#{year}/day/#{day}/input")
+  end
+
+  def fetch_puzzle(%__MODULE__{} = client, year, day) do
+    fetch(client, "puzzle", year, day, "/#{year}/day/#{day}")
+  end
+
+  defp fetch(%__MODULE__{req: req}, what, year, day, url) do
+    case Req.get(req, url: url) do
       {:ok, %Req.Response{status: 200, body: body}} ->
         {:ok, body}
 
       {:ok, %Req.Response{} = response} ->
-        {:error, %HTTPError{year: year, day: day, cause: response}}
+        {:error, %HTTPError{what: what, year: year, day: day, cause: response}}
 
       {:error, reason} ->
-        {:error, %HTTPError{year: year, day: day, cause: reason}}
+        {:error, %HTTPError{what: what, year: year, day: day, cause: reason}}
     end
   end
 

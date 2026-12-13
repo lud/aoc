@@ -6,19 +6,26 @@ coverage_command = "mix coveralls.lcov"
 +++
 
 lib/aoc.ex:43-92 a3c35b9f4b8d uncovered before excuse installation
-lib/aoc/api.ex:86 d34f0bf7ac2b Windows home directory lookup, the tests run on Unix
-lib/aoc/cli.ex:5-173 a6413f460217 uncovered before excuse installation
-lib/aoc/code_gen.ex:11-15 dc513002dc5d uncovered before excuse installation
+lib/aoc/api.ex:94 d34f0bf7ac2b Windows home directory lookup, the tests run on Unix
+lib/aoc/cli.ex:13-43 5817cd35a84c uncovered before excuse installation
+lib/aoc/cli.ex:47 1031910244b6 uncovered before excuse installation
+lib/aoc/cli.ex:62 3765740206f3 uncovered before excuse installation
+lib/aoc/cli.ex:65-67 0ab06daddc26 uncovered before excuse installation
+lib/aoc/cli.ex:80-167 f844c5cdcd1a uncovered before excuse installation
+lib/aoc/cli.ex:172-173 3a9e5b62228e uncovered before excuse installation
 lib/aoc/compute_cache.ex:4-35 66723f64dedf uncovered before excuse installation
 lib/aoc/config.ex:5-13 0a24493a06b7 uncovered before excuse installation
 lib/aoc/input.ex:57 c71c7f386a88 uncovered before excuse installation
 lib/aoc/input.ex:88 e47c3973cc79 uncovered before excuse installation
 lib/aoc/input.ex:100 24735a87ee96 uncovered before excuse installation
 lib/aoc/input.ex:122 af548c85955c uncovered before excuse installation
-lib/aoc/input.ex:186-274 53f12687c5f5 uncovered before excuse installation
+lib/aoc/input.ex:186 9e4c9cb762ab uncovered before excuse installation
+lib/aoc/input.ex:218-238 a354327c798f uncovered before excuse installation
+lib/aoc/input.ex:247-248 e03c4c7b76cb uncovered before excuse installation
+lib/aoc/input.ex:261-274 c6803e63d601 uncovered before excuse installation
 lib/aoc/mod.ex:6-28 913c5f3b8142 uncovered before excuse installation
 lib/mix/tasks/aoc.create.ex:32-101 218d97d42b0c uncovered before excuse installation
-lib/mix/tasks/aoc.fetch.ex:19-26 d5a91fdadc01 uncovered before excuse installation
+lib/mix/tasks/aoc.fetch_input.ex:26 ad447e080e4f Error output of the input download, carried over unchanged from aoc.fetch, which had no test
 lib/mix/tasks/aoc.open.ex:23-38 90aa30af9020 uncovered before excuse installation
 lib/mix/tasks/aoc.run.ex:25-156 904f05186922 uncovered before excuse installation
 lib/mix/tasks/aoc.set.ex:67-79 f94fca0c7c64 uncovered before excuse installation

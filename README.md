@@ -27,7 +27,8 @@ while you focus on problem solving!
   - [mix aoc.create](#mix-aoccreate)
   - [mix aoc.test](#mix-aoctest)
   - [mix aoc.run](#mix-aocrun)
-  - [mix aoc.fetch](#mix-aocfetch)
+  - [mix aoc.fetch_input](#mix-aocfetch_input)
+  - [mix aoc.fetch_puzzle](#mix-aocfetch_puzzle)
   - [mix aoc.url](#mix-aocurl)
   - [Custom default values for commands](#custom-default-values-for-commands)
 - [Upgrading to `0.12`](#upgrading-to-012)
@@ -512,16 +513,39 @@ Runs your solution with the corresponding year/day input from `priv/inputs`.
 ---
 
 
-<!-- rdmx aoc:task_doc task:"aoc.fetch" -->
-### mix aoc.fetch
+<!-- rdmx aoc:task_doc task:"aoc.fetch_input" -->
+### mix aoc.fetch_input
 
-This task will fetch the puzzle into `priv/inputs`.
+This task will fetch the puzzle input into `priv/input`.
 
 It will not overwrite an existing input file.
 
 #### Usage
 
-    mix aoc.fetch [options]
+    mix aoc.fetch_input [options]
+
+
+#### Options
+
+* `-y`, `--year <integer>` - Year of the puzzle Defaults to today's year or custom default.
+* `-d`, `--day <integer>` - Day of the puzzle Defaults to today's day or custom default.
+* `--help` - Displays this help.
+
+<!-- rdmx /aoc:task_doc -->
+
+---
+
+
+<!-- rdmx aoc:task_doc task:"aoc.fetch_puzzle" -->
+### mix aoc.fetch_puzzle
+
+This task will fetch the puzzle description into `priv/puzzles` as markdown.
+
+The puzzle is downloaded again until it contains its second part.
+
+#### Usage
+
+    mix aoc.fetch_puzzle [options]
 
 
 #### Options

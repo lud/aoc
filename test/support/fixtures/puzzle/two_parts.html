@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8"/>
+<title>Day 7 - Advent of Code 2026</title>
+</head>
+<body>
+<header><div><h1 class="title-global"><a href="/">Advent of Code</a></h1><nav><ul><li><a href="/2026/about">[About]</a></li><li><a href="/2026/events">[Events]</a></li><li><a href="/2026/settings">[Settings]</a></li><li><a href="/2026/auth/logout">[Log Out]</a></li></ul></nav><div class="user">fixture-user-name <span class="star-count">14*</span></div></div><div><h1 class="title-event">&nbsp;&nbsp;<span class="title-event-wrap">{year=&gt;</span><a href="/2026">2026</a><span class="title-event-wrap">}</span></h1><nav><ul><li><a href="/2026">[Calendar]</a></li><li><a href="/2026/leaderboard/private">[Leaderboards]</a></li></ul></nav></div></header>
+
+<div id="sidebar">
+<div id="sponsor"><div class="quiet">Our <a href="/2026/sponsors">sponsors</a> help make Advent of Code possible:</div><div class="sponsor"><a href="https://example.com/sponsor" target="_blank" onclick="if(ga)ga('send','event','sponsor','sidebar',this.href);" rel="noopener">Fixture Sponsor</a> - a sponsor line</div></div>
+</div><!--/sidebar-->
+
+<main>
+<article class="day-desc"><h2>--- Day 7: Lantern Sorting ---</h2><p>The workshop lanterns arrived in a <a href="https://en.wikipedia.org/wiki/Lantern" target="_blank">big crate</a>, and the Elves need them sorted before the <span title="Nobody knows who wrote the schedule.">evening shift</span> starts.</p>
+<p>The crate list looks like this:</p>
+<pre><code>a &lt; b
+<em>c</em> &gt; d
+e = <em>f</em>
+</code></pre>
+<p>Each line compares two lanterns. Lanterns marked with <code>&lt;</code> must come first, and the value <code>x = <em>42</em></code> is only an example. The final answer is <em><code>17</code></em>, as computed by <code>3 * 4 + 5</code>.</p>
+<ul>
+<li><code>a</code> is the brightest lantern.</li>
+<li>Lanterns can be grouped:
+<ul>
+<li><code>b</code> is in group <em>one</em>.</li>
+<li><code>c</code> is in <span title="Group two is a secret."><code>group two</code></span>.</li>
+</ul>
+</li>
+<li>A lantern priced at 2 * 3 coins is <em>cheap</em>.</li>
+</ul>
+<p>The Elves are <em>very</em> grateful.
+<p>This paragraph was opened before the previous one was closed, and the <span title="It glows."><em>glowing lantern</em></span> is the last one.</p>
+<p>Read the <a href="/2026/day/6">previous day</a> if needed, or read about the <a href="https://example.com/lights" target="_blank"><span title="Hover text in a link.">lights</span></a>.</p>
+<p>What is the <em>total brightness</em> of all lanterns? Each lantern you sort earns <em class="star">one star</em>.</p>
+</article>
+<p>Your puzzle answer was <code>1234</code>.</p><article class="day-desc"><h2 id="part2">--- Part Two ---</h2><p>Now the Elves want the lanterns sorted in <em>reverse</em>.</p>
+<pre><code><em>z</em>
+y
+</code></pre>
+<p>What is the <em>reversed brightness</em>?</p>
+</article>
+<p>Your puzzle answer was <code>5678</code>.</p><p class="day-success">Both parts of this puzzle are complete! They provide two gold stars: **</p>
+<p>At this point, you should <a href="/2026">return to your Advent calendar</a> and try another puzzle.</p>
+<p>If you still want to see it, you can <a href="7/input" target="_blank">get your puzzle input</a>.</p>
+<p>You can also <span class="share">[Share<span class="share-content">on
+  <a href="https://bsky.app/intent/compose?text=example" target="_blank">Bluesky</a>
+  <a href="javascript:void(0);" onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{}" target="_blank">Mastodon</a
+></span>]</span> this puzzle.</p>
+</main>
+
+<script>
+(function(i,s,o,g,r,a,m){})(window,document,'script','fixture','ga');
+</script>
+</body>
+</html>

@@ -56,6 +56,7 @@ defmodule AoC.MixProject do
       {:modkit, "~> 0.10.0"},
       {:jason, "> 1.0.0"},
       {:nimble_options, "~> 1.0"},
+      {:floki, "~> 0.38"},
 
       # DX
       {:libdev, ">= 0.0.0", only: [:dev, :test], runtime: false},

@@ -14,22 +14,22 @@ defmodule AoC.API.Errors do
   defmodule HTTPError do
     @moduledoc false
 
-    defexception [:year, :day, :cause]
+    defexception [:what, :year, :day, :cause]
 
     def message(%{cause: %Req.Response{status: 500}} = e) do
-      "fetching input #{e.year}--#{e.day} returned HTTP 500, " <>
+      "fetching #{e.what} #{e.year}--#{e.day} returned HTTP 500, " <>
         "the session cookie is probably invalid or expired"
     end
 
     def message(%{cause: %Req.Response{status: status} = response} = e) do
       case plain_text_body(response) do
-        {:ok, text} -> "fetching input #{e.year}--#{e.day} returned HTTP #{status}: #{text}"
-        :error -> "fetching input #{e.year}--#{e.day} returned HTTP #{status}"
+        {:ok, text} -> "fetching #{e.what} #{e.year}--#{e.day} returned HTTP #{status}: #{text}"
+        :error -> "fetching #{e.what} #{e.year}--#{e.day} returned HTTP #{status}"
       end
     end
 
     def message(%{cause: cause} = e) do
-      "fetching input #{e.year}--#{e.day} failed: #{Exception.message(cause)}"
+      "fetching #{e.what} #{e.year}--#{e.day} failed: #{Exception.message(cause)}"
     end
 
     defp plain_text_body(%Req.Response{body: body} = response) when is_binary(body) do

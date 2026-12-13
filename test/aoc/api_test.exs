@@ -6,6 +6,7 @@ defmodule AoC.APITest do
   alias AoC.API.Errors.HTTPError
   alias AoC.API.Errors.MissingSessionError
   alias AoC.Test.Fixtures.APIResponseFixtures
+  alias AoC.Test.Fixtures.PuzzlePageFixtures
 
   @endpoint "http://adventofcode.com:443"
   @moduletag :capture_log
@@ -133,6 +134,39 @@ defmodule AoC.APITest do
                API.fetch_input(client(), 2023, 1)
 
       assert "fetching input 2023--1 failed: timeout" = Exception.message(e)
+    end
+  end
+
+  describe "fetch_puzzle/3" do
+    test "the page answers 200: returns the page body" do
+      page = PuzzlePageFixtures.two_parts_page()
+
+      http_expect(@endpoint, fn "GET", "/2026/day/7", conn ->
+        assert ["session=some-session"] = get_req_header(conn, "cookie")
+        html(conn, page)
+      end)
+
+      assert {:ok, ^page} = API.fetch_puzzle(client(), 2026, 7)
+    end
+
+    test "the page answers another status: returns an HTTP error" do
+      http_expect(@endpoint, fn "GET", "/2026/day/7", conn ->
+        conn
+        |> put_status(404)
+        |> html("<html><body>Not Found</body></html>")
+      end)
+
+      assert {:error, %HTTPError{} = e} = API.fetch_puzzle(client(), 2026, 7)
+      assert "fetching puzzle 2026--7 returned HTTP 404" <> _ = Exception.message(e)
+    end
+
+    test "transport error: returns an HTTP error" do
+      http_expect(@endpoint, fn "GET", "/2026/day/7", conn ->
+        transport_error(conn, :timeout)
+      end)
+
+      assert {:error, %HTTPError{} = e} = API.fetch_puzzle(client(), 2026, 7)
+      assert "fetching puzzle 2026--7 failed: timeout" = Exception.message(e)
     end
   end
 

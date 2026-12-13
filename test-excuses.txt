@@ -6,7 +6,7 @@ coverage_command = "mix coveralls.lcov"
 +++
 
 lib/aoc.ex:43-92 a3c35b9f4b8d uncovered before excuse installation
-lib/aoc/api.ex:60 d34f0bf7ac2b Windows home directory lookup, the tests run on Unix
+lib/aoc/api.ex:86 d34f0bf7ac2b Windows home directory lookup, the tests run on Unix
 lib/aoc/cli.ex:5-173 a6413f460217 uncovered before excuse installation
 lib/aoc/code_gen.ex:11-15 dc513002dc5d uncovered before excuse installation
 lib/aoc/compute_cache.ex:4-35 66723f64dedf uncovered before excuse installation

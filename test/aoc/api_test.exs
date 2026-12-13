@@ -19,6 +19,36 @@ defmodule AoC.APITest do
     API.new(Keyword.merge(defaults, opts))
   end
 
+  describe "new/1 TLS options" do
+    test "sets the :ssl default partial_chain" do
+      %API{req: req} = API.new(session: "s")
+      partial_chain = req.options.connect_options[:transport_opts][:partial_chain]
+
+      assert :unknown_ca = partial_chain.([])
+    end
+
+    test "keeps the user's connect options and partial_chain" do
+      user_partial_chain = fn _ -> :unknown_ca end
+
+      %API{req: req} =
+        API.new(
+          session: "s",
+          req_options: [
+            connect_options: [timeout: 1234, transport_opts: [partial_chain: user_partial_chain]]
+          ]
+        )
+
+      assert 1234 = req.options.connect_options[:timeout]
+      assert ^user_partial_chain = req.options.connect_options[:transport_opts][:partial_chain]
+    end
+
+    test "leaves a user's Finch pool untouched" do
+      %API{req: req} = API.new(session: "s", req_options: [finch: MyFinch])
+
+      refute Map.has_key?(req.options, :connect_options)
+    end
+  end
+
   describe "fetch_input/3" do
     test "returns the puzzle input" do
       http_expect(@endpoint, fn "GET", "/2023/day/1/input", conn ->

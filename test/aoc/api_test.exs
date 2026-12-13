@@ -1,0 +1,133 @@
+defmodule AoC.APITest do
+  use ExUnit.Case, async: true
+  use AoC.Test.HTTPMock
+
+  alias AoC.API
+  alias AoC.API.Errors.HTTPError
+  alias AoC.API.Errors.MissingSessionError
+  alias AoC.Test.Fixtures.APIResponseFixtures
+
+  @endpoint "http://adventofcode.com:443"
+  @moduletag :capture_log
+
+  defp client(opts \\ []) do
+    defaults = [
+      session: "some-session",
+      req_options: [plugins: [AoC.Test.HTTPMock], retry: false]
+    ]
+
+    API.new(Keyword.merge(defaults, opts))
+  end
+
+  describe "fetch_input/3" do
+    test "returns the puzzle input" do
+      http_expect(@endpoint, fn "GET", "/2023/day/1/input", conn ->
+        assert ["session=some-session"] = get_req_header(conn, "cookie")
+        assert ["github.com/lud/aoc " <> _] = get_req_header(conn, "user-agent")
+        text(conn, "1\n2\n3\n")
+      end)
+
+      assert {:ok, "1\n2\n3\n"} = API.fetch_input(client(), 2023, 1)
+    end
+
+    test "returns an HTTP error with AoC's text when the session is empty" do
+      http_expect(@endpoint, fn "GET", "/2023/day/1/input", conn ->
+        conn
+        |> put_resp_content_type("text/plain", nil)
+        |> send_resp(400, APIResponseFixtures.missing_session_body())
+      end)
+
+      assert {:error, %HTTPError{year: 2023, day: 1, cause: %Req.Response{status: 400}} = e} =
+               API.fetch_input(client(), 2023, 1)
+
+      assert "fetching input 2023--1 returned HTTP 400: " <>
+               "Puzzle inputs differ by user.  Please log in to get your puzzle input." =
+               Exception.message(e)
+    end
+
+    test "returns an HTTP error with AoC's text when the puzzle is locked" do
+      http_expect(@endpoint, fn "GET", "/2026/day/25/input", conn ->
+        conn
+        |> put_resp_content_type("text/plain", nil)
+        |> send_resp(404, APIResponseFixtures.locked_puzzle_body())
+      end)
+
+      assert {:error, %HTTPError{cause: %Req.Response{status: 404}} = e} =
+               API.fetch_input(client(), 2026, 25)
+
+      assert "fetching input 2026--25 returned HTTP 404: " <>
+               "Please don't repeatedly request this endpoint before it unlocks!" <> _ =
+               Exception.message(e)
+    end
+
+    test "tells the session is probably invalid on HTTP 500" do
+      http_expect(@endpoint, fn "GET", "/2023/day/1/input", conn ->
+        conn
+        |> put_resp_content_type("text/html", "iso-8859-1")
+        |> send_resp(500, APIResponseFixtures.invalid_session_body())
+      end)
+
+      assert {:error, %HTTPError{cause: %Req.Response{status: 500}} = e} =
+               API.fetch_input(client(), 2023, 1)
+
+      assert "fetching input 2023--1 returned HTTP 500, " <>
+               "the session cookie is probably invalid or expired" = Exception.message(e)
+    end
+
+    test "leaves non-text bodies out of the error message" do
+      http_expect(@endpoint, fn "GET", "/2023/day/1/input", conn ->
+        conn
+        |> put_status(503)
+        |> html("<html><body>Service Unavailable</body></html>")
+      end)
+
+      assert {:error, %HTTPError{} = e} = API.fetch_input(client(), 2023, 1)
+      assert "fetching input 2023--1 returned HTTP 503" = Exception.message(e)
+    end
+
+    test "leaves decoded JSON bodies out of the error message" do
+      http_expect(@endpoint, fn "GET", "/2023/day/1/input", conn ->
+        json_resp(conn, 502, %{error: "bad gateway"})
+      end)
+
+      assert {:error, %HTTPError{} = e} = API.fetch_input(client(), 2023, 1)
+      assert "fetching input 2023--1 returned HTTP 502" = Exception.message(e)
+    end
+
+    test "returns an HTTP error on transport error" do
+      http_expect(@endpoint, fn "GET", "/2023/day/1/input", conn ->
+        transport_error(conn, :timeout)
+      end)
+
+      assert {:error, %HTTPError{cause: %Req.TransportError{reason: :timeout}} = e} =
+               API.fetch_input(client(), 2023, 1)
+
+      assert "fetching input 2023--1 failed: timeout" = Exception.message(e)
+    end
+  end
+
+  describe "read_session/1" do
+    @tag :tmp_dir
+    test "returns the trimmed content of the cookie file", %{tmp_dir: tmp_dir} do
+      path = Path.join(tmp_dir, "session")
+      File.write!(path, "abc123\n")
+
+      assert {:ok, "abc123"} = API.read_session(path)
+    end
+
+    @tag :tmp_dir
+    test "returns an error when the cookie file is missing", %{tmp_dir: tmp_dir} do
+      path = Path.join(tmp_dir, "missing")
+
+      assert {:error, %MissingSessionError{path: ^path, reason: :enoent} = e} =
+               API.read_session(path)
+
+      assert "could not read session cookie file #{path}: no such file or directory" ==
+               Exception.message(e)
+    end
+  end
+
+  test "cookie_path/0 points to the session file in the home directory" do
+    assert ".adventofcode.session" = Path.basename(API.cookie_path())
+  end
+end

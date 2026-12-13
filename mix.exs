@@ -25,6 +25,7 @@ defmodule AoC.MixProject do
   end
 
   defp elixirc_paths(:dev), do: ["lib", "dev"]
+  defp elixirc_paths(:test), do: ["lib", "test/support"]
   defp elixirc_paths(_), do: ["lib"]
 
   defp package do
@@ -54,11 +55,13 @@ defmodule AoC.MixProject do
       {:benchee, "~> 1.2"},
       {:modkit, "~> 0.10.0"},
       {:jason, "> 1.0.0"},
+      {:nimble_options, "~> 1.0"},
 
       # DX
       {:libdev, ">= 0.0.0", only: [:dev, :test], runtime: false},
       {:readmix, ">= 0.0.0", only: [:dev, :test], runtime: false},
-      {:excoveralls, "~> 0.18", only: :test}
+      {:excoveralls, "~> 0.18", only: :test},
+      {:plug, "~> 1.0", only: :test}
     ]
   end
 

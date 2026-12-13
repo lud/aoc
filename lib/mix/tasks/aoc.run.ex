@@ -30,7 +30,7 @@ defmodule Mix.Tasks.Aoc.Run do
 
     case AoC.Input.ensure_local(year, day) do
       {:ok, _} -> :ok
-      {:error, reason} -> CLI.halt_error(inspect(reason))
+      {:error, reason} -> CLI.halt_error(CLI.errmsg(reason))
     end
 
     CLI.writeln([

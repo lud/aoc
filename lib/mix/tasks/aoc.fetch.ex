@@ -23,7 +23,7 @@ defmodule Mix.Tasks.Aoc.Fetch do
 
     case AoC.Input.ensure_local(year, day) do
       {:ok, path} -> IO.puts("Input #{year}--#{day}: #{path}")
-      err -> IO.puts("Error: #{inspect(err)}")
+      {:error, reason} -> IO.puts("Error: #{CLI.errmsg(reason)}")
     end
   end
 end

@@ -227,9 +227,15 @@ defmodule AoC.Input do
 
   defp download_input(year, day) do
     with :ok <- ensure_gitignore(),
-         {:ok, content} <- AoC.API.fetch_input(year, day) do
+         {:ok, session} <- AoC.API.read_session(),
+         {:ok, content} <- fetch_input(session, year, day) do
       write_input(year, day, content)
     end
+  end
+
+  defp fetch_input(session, year, day) do
+    IO.puts("Fetching input #{year}--#{day}")
+    AoC.API.fetch_input(AoC.API.new(session: session), year, day)
   end
 
   defp input_path(year, day, nil) do

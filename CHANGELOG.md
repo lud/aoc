@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.18.0] - 2026-12-14
+
+### 🚀 Features
+
+- Added aoc.fetch_puzzle to download markdown puzzle text
+
+### 🐛 Bug Fixes
+
+- Restore deprecated function stream_file_lines
+- Work around Mint 1.12 crash on undecodable system CAs
+
+### 🚜 Refactor
+
+- Use standard model of HTTP client implementation
+
+### ⚙️ Miscellaneous Tasks
+
+- Add docs deprecation only to stream_file_lines
+- Setup test excuses
+
 ## [0.17.0] - 2026-11-30
 
 ### 🐛 Bug Fixes

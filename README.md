@@ -49,7 +49,7 @@ with `mix new my_app`.
 ```elixir
 defp deps do
   [
-    {:aoc, "~> 0.17"},
+    {:aoc, "~> 0.18"},
   ]
 end
 ```

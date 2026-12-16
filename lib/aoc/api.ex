@@ -27,34 +27,8 @@ defmodule AoC.API do
       ]
     ]
 
-    opts[:req_options]
-    |> Req.new()
-    |> Req.merge(impl_opts)
-    |> put_default_partial_chain()
+    Req.merge(Req.new(opts[:req_options]), impl_opts)
   end
-
-  # Mint 1.12 decodes every CA of the trust store with strict ASN.1 rules and
-  # crashes on some (e.g. Cloudflare One's Gateway CA) unless :partial_chain is
-  # given. This is the default of :ssl: chains must end at a trusted root.
-  defp put_default_partial_chain(%Req.Request{options: %{finch: _}} = req) do
-    req
-  end
-
-  defp put_default_partial_chain(req) do
-    partial_chain = &unknown_ca/1
-
-    connect_options =
-      Keyword.update(
-        Map.get(req.options, :connect_options, []),
-        :transport_opts,
-        [partial_chain: partial_chain],
-        &Keyword.put_new(&1, :partial_chain, partial_chain)
-      )
-
-    Req.merge(req, connect_options: connect_options)
-  end
-
-  defp unknown_ca(_certs), do: :unknown_ca
 
   def fetch_input(%__MODULE__{} = client, year, day) do
     fetch(client, "input", year, day, "/#{year}/day/#{day}/input")
